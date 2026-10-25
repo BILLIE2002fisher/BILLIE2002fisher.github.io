@@ -1,22 +1,20 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Billie Yu</title>
 
-
     <style>
+        /* 整体 */
+        * {
+            box-sizing: border-box;
+        }
 
-        /* =========================
-           整个网页
-           ========================= */
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             margin: 0;
@@ -26,219 +24,278 @@
             line-height: 1.6;
         }
 
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid #365c3a;
+            outline-offset: 6px;
+        }
 
-        /* =========================
-           顶部导航栏
-   
-           ========================= */
+        section[id] {
+            scroll-margin-top: 30px;
+        }
 
+        /* 顶部导航：不显示名字 */
         .navbar {
             max-width: 1100px;
             margin: 0 auto;
             padding: 30px 40px;
-
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
         }
-
-
-        .logo {
-            font-size: 20px;
-            font-weight: bold;
-        }
-
 
         .nav-links {
             display: flex;
             gap: 30px;
         }
 
-
         .nav-links a {
-            color: #1f1f1f;
+            color: #20251f;
             text-decoration: none;
             font-size: 15px;
         }
-
 
         .nav-links a:hover {
             opacity: 0.5;
         }
 
-
-        /* =========================
-           页面主体统一宽度
-           ========================= */
-
+        /* 页面宽度 */
         .container {
             max-width: 1100px;
             margin: 0 auto;
             padding: 0 40px;
         }
 
-
-        /* =========================
-           首页大区域
-           ========================= */
-
+        /* 首页 */
         .hero {
-            min-height: 75vh;
-
+            min-height: 68vh;
+            padding: 70px 0 100px;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
 
-
         .hero h1 {
-            font-size: 72px;
-            font-weight: 400;
-            line-height: 1.05;
             margin: 0;
             max-width: 800px;
+            font-size: clamp(48px, 7vw, 84px);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.045em;
         }
-
 
         .hero .subtitle {
             margin-top: 30px;
+            max-width: 650px;
             font-size: 21px;
-            color: #656565;
-            max-width: 600px;
+            line-height: 1.8;
+            color: #4c5948;
         }
 
-
-        /* =========================
-           每一个内容区域
-           ========================= */
-
+        /* 内容区域 */
         .section {
             padding: 100px 0;
-            border-top: 1px solid #aebda7; 
-            /*颜色*/
+            border-top: 1px solid #aebda7;
         }
 
         .section-title {
+            margin: 0 0 50px;
             font-size: 14px;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 50px;
         }
 
+        .section-intro {
+            margin: -25px 0 55px;
+            font-size: 20px;
+            color: #4c5948;
+        }
 
-        /* =========================
-           Education / Experience
-           ========================= */
-
-        .item {
+        /* 电影作品 */
+        .film-list {
             display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 50px;
-            margin-bottom: 60px;
+            gap: 80px;
         }
 
+        .film-project {
+            min-width: 0;
+        }
 
-        .item h3 {
-            font-size: 26px;
+        .film-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 22px;
+            margin-bottom: 18px;
+        }
+
+        .film-year {
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            color: #53634c;
+        }
+
+        .film-heading h3 {
+            margin: 0;
+            font-size: clamp(28px, 4vw, 40px);
             font-weight: 400;
-            margin: 0;
+            letter-spacing: -0.025em;
         }
 
-
-        .item p {
-            margin: 0;
-            color: #656565;
-            font-size: 18px;
+        .film-description {
+            max-width: 760px;
+            margin: 0 0 28px;
+            font-size: 17px;
+            line-height: 1.85;
+            color: #4c5948;
         }
 
+        .video-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #20251f;
+            overflow: hidden;
+            border-radius: 8px;
+        }
 
-        /* =========================
-           Content 链接
-           ========================= */
+        .video-wrap iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
 
+        .film-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            margin-top: 20px;
+        }
+
+        .film-links a {
+            padding-bottom: 3px;
+            color: #344c32;
+            font-size: 14px;
+            text-decoration: none;
+            border-bottom: 1px solid #809377;
+        }
+
+        .film-links a:hover {
+            border-color: currentColor;
+        }
+
+        /* 可展开的电影背后故事 */
+        .film-notes {
+            max-width: 760px;
+            margin-top: 26px;
+            color: #4c5948;
+            font-size: 16px;
+        }
+
+        .film-notes summary {
+            width: fit-content;
+            cursor: pointer;
+            color: #344c32;
+        }
+
+        .film-notes p {
+            line-height: 1.85;
+        }
+
+        /* My Content：小号卡片 */
         .content-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 220px));
+            gap: 14px;
         }
-bo
 
         .content-card {
-            border: 1px solid #aebda7;
-            padding: 35px;
-            min-height: 150px;
-
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 76px;
+            padding: 12px;
+            gap: 12px;
+            overflow: hidden;
+            border: 1px solid #aebda7;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #20251f;
             text-decoration: none;
-            color: #1f1f1f;
-
-            transition: 0.3s;
+            transition: background 0.2s ease, color 0.2s ease;
         }
 
-
         .content-card:hover {
-            background-color: #1f1f1f;
+            background: #293c2d;
             color: #f4f1eb;
         }
 
+        .channel-cover {
+            display: block;
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            border-radius: 6px;
+        }
 
-        .content-card h3 {
+        .channel-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+            min-width: 0;
+            gap: 10px;
+        }
+
+        .channel-caption h3 {
             margin: 0;
-            font-size: 25px;
+            font-size: 17px;
             font-weight: 400;
         }
 
-
         .arrow {
-            font-size: 22px;
+            font-size: 16px;
         }
 
-
-        /* =========================
-           Contact
-           ========================= */
-
+        /* 联系方式 */
         .contact {
             padding: 100px 0 70px;
         }
 
-
         .contact h2 {
+            margin: 0 0 40px;
             font-size: 48px;
             font-weight: 400;
-            margin-bottom: 40px;
         }
-
 
         .contact-links {
             display: flex;
-            gap: 25px;
             flex-wrap: wrap;
+            gap: 25px;
         }
-
 
         .contact-links a {
-            color: #1f1f1f;
+            color: #20251f;
             text-decoration: none;
-            border-bottom: 1px solid #1f1f1f;
+            border-bottom: 1px solid #20251f;
         }
 
+        .contact-links a:hover {
+            opacity: 0.6;
+        }
 
-        /* =========================
-           手机屏幕
-           ========================= */
-
+        /* 手机屏幕 */
         @media (max-width: 700px) {
-
             .navbar {
                 padding: 25px 20px;
             }
 
             .nav-links {
-                gap: 12px;
+                gap: 18px;
+            }
+
+            .nav-links a {
                 font-size: 13px;
             }
 
@@ -246,288 +303,377 @@ bo
                 padding: 0 20px;
             }
 
-            .hero h1 {
-                font-size: 48px;
+            .hero {
+                min-height: 55vh;
+                padding: 65px 0 75px;
             }
 
-            .item {
-                grid-template-columns: 1fr;
+            .hero .subtitle {
+                font-size: 18px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-title {
+                margin-bottom: 40px;
+            }
+
+            .section-intro {
+                margin-bottom: 38px;
+                font-size: 17px;
+            }
+
+            .film-list {
+                gap: 55px;
+            }
+
+            .film-heading {
                 gap: 15px;
             }
 
-            .content-grid {
-                grid-template-columns: 1fr;
+            .film-description {
+                font-size: 16px;
             }
 
+            .content-grid {
+                grid-template-columns: repeat(2, minmax(0, 220px));
+            }
+
+            .contact {
+                padding-top: 65px;
+            }
+
+            .contact h2 {
+                font-size: 36px;
+            }
         }
 
+        @media (max-width: 420px) {
+            .content-grid {
+                grid-template-columns: minmax(0, 240px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .content-card {
+                transition: none;
+            }
+        }
     </style>
-
 </head>
-
 
 <body>
 
-
     <!-- 顶部导航 -->
-
     <header class="navbar">
-
-        <div class="logo">
-            Billie Yu
-        </div>
-
-        <nav class="nav-links">
-
-            <a href="#education">Education</a>
-
-            <a href="#experience">Experience</a>
-
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#film">Film</a>
             <a href="#content">Content</a>
-
             <a href="#contact">Contact</a>
-
         </nav>
-
     </header>
-
-
 
     <main class="container">
 
-
-        <!-- 首页大标题 -->
-
+        <!-- 首页介绍 -->
         <section class="hero">
-
-            <h1>
-                Hello, I'm Billie.
-            </h1>
+            <h1>Hello, I'm Billie.</h1>
 
             <p class="subtitle">
-                    I’m not very good at reducing myself to a few neat labels.
-                    I spent my teenage years obsessed with films and writing,
-                    then somehow spent the next six years doing mathematics.
-                    Now I’m somewhere between proving theorems, collecting stories,
-                    and figuring out what I want the next chapter of my life to look like.
+                Mathematics, films, and the stories in between.
+                I’m Billie, a mathematics graduate with a love of writing
+                and filmmaking. Here you’ll find films I’ve made and
+                places where I share my work.
+            </p>
+        </section>
+
+        <!-- 电影作品 -->
+        <section class="section" id="film">
+            <h2 class="section-title">Film</h2>
+
+            <p class="section-intro">
+                A selection of films and video projects I have written and directed.
             </p>
 
+            <div class="film-list">
+
+                <!-- Wistful Youth -->
+                <article class="film-project">
+                    <div class="film-heading">
+                        <span class="film-year">2016</span>
+                        <h3>Wistful Youth</h3>
+                    </div>
+
+                    <p class="film-description">
+                        My first short film, written and directed at fourteen.
+                        Made over a summer with friends, it follows the
+                        friendships, choices, and uncertainty of growing up.
+                        This is the full 44-minute cut; a shorter version
+                        won first prize in a school competition.
+                    </p>
+
+                    <div class="video-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/zEKIfEqc1Uw"
+                            title="Wistful Youth (2016) — full film"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div
+                        class="film-links"
+                        aria-label="More ways to watch Wistful Youth">
+                        <a
+                            href="https://www.bilibili.com/video/BV1bK4y1Z7sB/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Watch on Bilibili ↗
+                        </a>
+
+                        <a
+                            href="https://www.bilibili.com/video/BV15z4y1k7TM/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Watch trailer ↗
+                        </a>
+                    </div>
+
+                    <details class="film-notes">
+                        <summary>The story behind the film</summary>
+
+                        <p>
+                            In the summer of 2016, when I was in eighth grade,
+                            I spent a week at a friend’s house filming
+                            <em>Wistful Youth</em>. We knocked on strangers’
+                            doors looking for someone to play a role,
+                            scrambled to recast actors after sudden fights,
+                            and filmed with whatever props we could find.
+                        </p>
+
+                        <p>
+                            It was messy, hilarious, and painfully sincere.
+                            Ten years later, I’ve lost touch with nearly
+                            everyone from that summer, but the film still
+                            carries the echoes of who we were.
+                        </p>
+                    </details>
+                </article>
+
+                <!-- Bitter Youth -->
+                <article class="film-project">
+                    <div class="film-heading">
+                        <span class="film-year">2019</span>
+                        <h3>Bitter Youth</h3>
+                    </div>
+
+                    <p class="film-description">
+                        A short film made by a group of Chinese high school
+                        students, all around sixteen, exploring friendship,
+                        romance, and teenage depression in adolescent life
+                        in China.
+                    </p>
+
+                    <div class="video-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/TV5fet8WcaE"
+                            title="Bitter Youth (2019) — full film"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div
+                        class="film-links"
+                        aria-label="More ways to watch Bitter Youth">
+                        <a
+                            href="https://www.bilibili.com/video/BV1oa8gedENd/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Watch on Bilibili ↗
+                        </a>
+
+                        <a
+                            href="https://www.bilibili.com/video/BV1FK4y1P7me/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Watch trailer ↗
+                        </a>
+                    </div>
+
+                    <details class="film-notes">
+                        <summary>The story behind the film</summary>
+
+                        <p>
+                            <em>Bitter Youth</em> was written and filmed in
+                            2019 by a group of Chinese high school students,
+                            all around sixteen. Through stories of
+                            friendship, romance, and depression, the film
+                            explores adolescent life in China.
+                        </p>
+
+                        <p>
+                            Because of its depiction of teenage depression,
+                            the film was banned by our school. Years later,
+                            I’m finally sharing it here.
+                        </p>
+                    </details>
+                </article>
+
+            </div>
         </section>
 
-
-
-        <!-- films -->
-        <section class="section" id="film">
-    
-        <h2 class="section-title">
-            Film
-        </h2>
-    
-        <p class="section-intro">
-            A selection of films and video projects I have written and directed.
-        </p>
-
-             <h3>Wistful Youth (2016)</h3>
-    
-                <p>
-                    Title: Wistful Youth (2016)
-                    A short film made by a 14-year-old, about the confusion, choices, and quiet chaos of growing up.
-                    
-                    Description:
-                    
-                    In the summer of 2016, when I was in 8th grade, I spent a week at a friend’s house filming Wistful Youth — my first attempt at writing and directing a short film. It’s a story about being young and lost: the uncertainty of who you want to be, the fragile weight of friendships, and that strange in-between space where childhood is fading, but nothing feels clear yet.
-                    
-                    This 44-minute version is the full cut I edited myself. I also made a 20-minute version for a school competition — somehow, it won first prize. I still have the little trophy.
-                    
-                    That summer was probably the wildest and most unforgettable part of my youth. We knocked on strangers’ doors looking for a foreigner to play a role, scrambled to recast actors after sudden fights, and filmed scenes with whatever props and chaos we could find. It was messy, hilarious, and painfully sincere.
-                    
-                    More than a decade years later, I’ve lost touch with nearly everyone from that summer. But this film — clumsy as it is — still carries the echoes of who we were.
-                 </p>
-    
-        <div class="video-grid">
-    
-            <div class="video-card">
-                <h3>Youtube Short Film: Wistful Youth (2016) </h3>
-                <iframe
-                    src="https://www.youtube.com/embed/zEKIfEqc1Uw" 
-                    title="Youtube Short Film: Wistful Youth (2016) "
-                    allowfullscreen>
-                </iframe>
-                <h3>Trailer: Wistful Youth (2016)</h3>
-                <iframe
-                    src="https://player.bilibili.com/player.html?bvid=BV15z4y1k7TM&page=1"
-                    title="Trailer: Wistful Youth (2016) "
-                    allowfullscreen>
-                </iframe>
-                
-                </frame>
-                <h3>Bilibili Short Film: Wistful Youth (2016)</h3>
-                 <iframe
-                    src="https://player.bilibili.com/player.html?bvid=BV1bK4y1Z7sB&page=1"
-                    title="Bilibili Short Film: Wistful Youth (2016) "
-                    allowfullscreen>
-                </iframe>
-                
-    
-            </div>
-    
-     <h3>Bitter Youth (2019)</h3>
-    
-                <p>
-                   "Bitter Youth" (2019) is a short film created by a talented group of Chinese high school students, all around 16 years old. This special student group wrote and shot the film, which delves into the themes of friendship, romance, and depression, presenting a realistic portrayal of adolescent life in China.
-
-                    However, the student directing group faced significant challenges. Due to its depiction of teenage depression, the film was banned by their school. Despite this setback, I am thrilled to finally share this remarkable work with you, years later.
-
-                </p>
-    
-            <div class="video-card">
-                <h3>Trailer: Bitter Youth (2019)</h3>
-                <iframe
-                    src="https://player.bilibili.com/player.html?bvid=BV1FK4y1P7me&page=1"
-                    title="Trailer: Bitter Youth (2019)"
-                    scrolling="no"
-                    allowfullscreen>
-                </iframe>
-                <h3>YouTube Short Film: Bitter Youth (2019)</h3>
-                <iframe
-                    src="https://www.youtube.com/embed/TV5fet8WcaE"
-                    title="Youtube Short Film: Bitter Youth (2019)"
-                    scrolling="no"
-                    allowfullscreen>
-                </iframe>
-                <h3>Bilibili Short Film: Bitter Youth (2019)</h3>
-                 <iframe
-                    src="https://player.bilibili.com/player.html?bvid=BV1oa8gedENd&page=1"
-                    title="Bilibili Short Film: Bitter Youth (2019)"
-                    scrolling="no"
-                    allowfullscreen>
-                </iframe>
-               
-               
-            </div>
-    
-        </div>
-    
-    </section>
-
-
-
-
-        <!-- Experience -->
-
-        <section class="section" id="experience">
-
-            <h2 class="section-title">
-                Experience
-            </h2>
-
-
-            <div class="item">
-
-                <h3>
-                    ING Bank
-                </h3>
-
-                <p>
-                    ALM Model Developer Intern
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- Content -->
-
+        <!-- 小号频道卡片 -->
         <section class="section" id="content">
-
-            <h2 class="section-title">
-                My Content
-            </h2>
-
+            <h2 class="section-title">My Content</h2>
 
             <div class="content-grid">
 
+                <!-- Bilibili -->
+                <a
+                    class="content-card"
+                    href="https://space.bilibili.com/696572453"
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                <a class="content-card"
-                   href="https://space.bilibili.com/696572453"
-                   target="_blank">
+                    <svg
+                        class="channel-cover"
+                        viewBox="0 0 640 400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <rect width="640" height="400" fill="#c7d9cd"/>
+                        <circle cx="505" cy="80" r="160" fill="#afc8ba"/>
+                        <rect
+                            x="170" y="105"
+                            width="300" height="205"
+                            rx="36"
+                            fill="none"
+                            stroke="#355a4a"
+                            stroke-width="10"/>
+                        <path
+                            d="M265 70l35 35m75-35l-35 35M245 180v40m150-40v40M290 255q30 22 60 0"
+                            stroke="#355a4a"
+                            stroke-width="10"
+                            fill="none"
+                            stroke-linecap="round"/>
+                    </svg>
 
-                    <h3>Bilibili</h3>
-
-                    <span class="arrow">↗</span>
-
+                    <div class="channel-caption">
+                        <h3>Bilibili</h3>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </div>
                 </a>
 
+                <!-- YouTube -->
+                <a
+                    class="content-card"
+                    href="https://www.youtube.com/@billieyu"
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                <a class="content-card"
-                   href="https://www.youtube.com/@billieyu"
-                   target="_blank">
+                    <svg
+                        class="channel-cover"
+                        viewBox="0 0 640 400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <rect width="640" height="400" fill="#dfcabe"/>
+                        <circle cx="95" cy="350" r="190" fill="#d0b3a3"/>
+                        <rect
+                            x="158" y="97"
+                            width="324" height="206"
+                            rx="58"
+                            fill="#834c3b"/>
+                        <path
+                            d="M292 153l87 47-87 47z"
+                            fill="#f5e9dd"/>
+                    </svg>
 
-                    <h3>YouTube</h3>
-
-                    <span class="arrow">↗</span>
-
+                    <div class="channel-caption">
+                        <h3>YouTube</h3>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </div>
                 </a>
 
+                <!-- Writing：请替换下面的文章链接 -->
+                <a
+                    class="content-card"
+                    href="你的微信文章链接"
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                <a class="content-card"
-                   href="你的微信文章链接"
-                   target="_blank">
+                    <svg
+                        class="channel-cover"
+                        viewBox="0 0 640 400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <rect width="640" height="400" fill="#e5dfc8"/>
+                        <circle cx="530" cy="45" r="180" fill="#d7cfaf"/>
+                        <g transform="rotate(-8 320 200)">
+                            <rect
+                                x="205" y="60"
+                                width="230" height="290"
+                                rx="8"
+                                fill="#f7f3e7"/>
+                            <path
+                                d="M250 135h140m-140 38h140m-140 38h110m-110 38h125m-125 38h80"
+                                stroke="#79764d"
+                                stroke-width="7"
+                                stroke-linecap="round"/>
+                        </g>
+                    </svg>
 
-                    <h3>Writing</h3>
-
-                    <span class="arrow">↗</span>
-
+                    <div class="channel-caption">
+                        <h3>Writing</h3>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </div>
                 </a>
-
 
             </div>
-
         </section>
 
-
-
-        <!-- Contact -->
-
+        <!-- 联系方式 -->
         <section class="contact" id="contact">
-
-            <h2>
-                Let's connect.
-            </h2>
-
+            <h2>Let's connect.</h2>
 
             <div class="contact-links">
-
-                <a href="https://www.linkedin.com/in/zongyao-yu-bb869228b/"
-                   target="_blank">
+                <a
+                    href="https://www.linkedin.com/in/zongyao-yu-bb869228b/"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     LinkedIn
                 </a>
 
-                <a href="https://github.com/BILLIE2002fisher"
-                   target="_blank">
+                <a
+                    href="https://github.com/BILLIE2002fisher"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     GitHub
                 </a>
 
-                <a href="https://www.youtube.com/@billieyu"
-                   target="_blank">
+                <a
+                    href="https://www.youtube.com/@billieyu"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     YouTube
                 </a>
 
-                <a href="https://space.bilibili.com/696572453"
-                   target="_blank">
+                <a
+                    href="https://space.bilibili.com/696572453"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     Bilibili
                 </a>
-
             </div>
-
         </section>
 
-
     </main>
-
-
 </body>
-
 </html>
